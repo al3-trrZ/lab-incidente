@@ -102,6 +102,8 @@ Patrón 3: IP externa brasileña (177.222.63.185)
 
     22:47:30-44 - Segundo acceso probando /boom (500) y /health'''
 
+--- 
+
 ### 4.2 Análisis SSH - ¡CRÍTICO!
 
 ## 7 accesos exitosos con las siguientes características:
@@ -148,3 +150,66 @@ T4 (???)   → 7 conexiones SSH exitosas
     Autorización: Usuario 'lab' con acceso shell
 
     Auditoría: Logs generados pero no monitoreados
+
+## 6. RECOMENDACIONES
+### 6.1 Acciones inmediatas 
+
+1. Deshabilitar autenticación por contraseña en SSH
+sudo sed -i 's/^#PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config
+sudo sed -i 's/^PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config
+sudo systemctl restart ssh
+
+2. Cambiar contraseña de usuario 'lab' (o eliminarlo)
+sudo passwd -l lab
+
+3. Configurar fail2ban
+sudo apt install -y fail2ban
+sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
+sudo systemctl enable fail2ban --now
+
+### 6.2 Mejoras de seguridad
+
+SSH Hardening:
+  - Puerto: 2222 → [puerto aleatorio >1024]
+  - PermitRootLogin: no
+  - MaxAuthTries: 3
+  - ClientAliveInterval: 300
+  
+Web Hardening:
+  - Ocultar errores 500 (página genérica)
+  - Rate limiting: 100 requests/min/IP
+  - Headers de seguridad: X-Content-Type-Options, X-Frame-Options
+  
+Monitoreo:
+  - SIEM: Correlación automática web + SSH
+  - Alertas: >3 intentos fallidos SSH en 5 min
+  - Dashboard: Tiempo real de accesos
+
+## 7. EVIDENCIAS FORENSES
+### 7.1 IP del atacante
+
+IP: 177.222.63.185
+Geolocalización: Brasil
+Proveedor: [Consultar whois]
+Actividad confirmada:
+  • 19:35:48 - GET /
+  • 22:47:30-44 - GET /no-existe, /boom, /health
+
+### 7.2 Escaneo de directorios
+
+* Evidencia de búsqueda de configuraciones sensibles
+grep -E "\.aws|\.ssh" web_access.log
+21:52:23 HEAD /.aws/ 404
+21:52:23 HEAD /.ssh/ 404
+
+### 7.3 Accesos SSH no autorizados
+
+7 conexiones exitosas SIN intentos fallidos
+grep "Accepted password" ssh_debug.log | wc -l
+7
+
+* Detalle de conexiones
+grep "Accepted password" ssh_debug.log
+Accepted password for lab from 127.0.0.1 port 46420 ssh2
+Accepted password for lab from 127.0.0.1 port 51480 ssh2
+[... 5 más ...]
