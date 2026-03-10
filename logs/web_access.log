@@ -1,0 +1,16 @@
+2026-03-10T19:35:48Z rid=5ff27b6375fe92932f8cdbddcd623a44 ip=177.222.63.185 method=GET path=/ status=200 dur_ms=0 ua=Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0
+2026-03-10T19:35:50Z rid=6f268a06a91f4ddec910705d8ac3dd25 ip=177.222.63.185 method=GET path=/favicon.ico status=404 dur_ms=0 ua=Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0
+2026-03-10T19:50:54Z rid=8df9e730-d153-4f85-9bf6-9201ac15ab76 ip=127.0.0.1 method=GET path=/ok status=200 dur_ms=0 ua=curl/8.5.0
+2026-03-10T19:52:49Z rid=5fec1627-53d6-4fb8-8153-db292b6a95d0 ip=127.0.0.1 method=GET path=/ono-existe status=404 dur_ms=0 ua=curl/8.5.0
+2026-03-10T19:53:05Z rid=e578d677-b969-4f37-b47c-2aa605f8b400 ip=127.0.0.1 method=GET path=/no-existe status=404 dur_ms=0 ua=curl/8.5.0
+2026-03-10T19:53:16Z rid=0c7385dd-0454-4d1e-beeb-1eed1aa12946 ip=127.0.0.1 method=GET path=/boom status=500 dur_ms=1 ua=curl/8.5.0
+2026-03-10T19:56:04Z rid=36265d777d2fd170ba093d5b9f1d97ac ip=177.222.63.185 method=GET path=/ok status=200 dur_ms=0 ua=Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0
+2026-03-10T21:52:23Z rid=fa87de0a-3988-4d3b-81d0-e2f63eb290d7 ip=127.0.0.1 method=HEAD path=/.aws/ status=404 dur_ms=2 ua=curl/7.81.0
+2026-03-10T21:52:23Z rid=16ca1810-95a1-47c7-a458-2a458baa8a5e ip=127.0.0.1 method=HEAD path=/.ada/ status=404 dur_ms=0 ua=curl/7.81.0
+2026-03-10T21:52:23Z rid=a51b7798-088b-4aed-aebf-565073fed3c9 ip=127.0.0.1 method=HEAD path=/.ssh/ status=404 dur_ms=0 ua=curl/7.81.0
+2026-03-10T21:52:23Z rid=44026641-3a12-4a2b-b938-f39c13f6ea3d ip=127.0.0.1 method=HEAD path=/.midway/ status=404 dur_ms=0 ua=curl/7.81.0
+2026-03-10T22:02:13Z rid=a34a949d-5c46-4fb5-a013-e00b53f623b1 ip=127.0.0.1 method=HEAD path=/ status=200 dur_ms=0 ua=Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)
+2026-03-10T22:47:30Z rid=8c5545147ad629c226df25cf4061dcd9 ip=177.222.63.185 method=GET path=/ok status=200 dur_ms=0 ua=Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0
+2026-03-10T22:47:34Z rid=b7fc91d3a9110ac57643c07d6ded430b ip=177.222.63.185 method=GET path=/no-existe status=404 dur_ms=0 ua=Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0
+2026-03-10T22:47:39Z rid=f9f2968e2a07875f6fd042872082e3aa ip=177.222.63.185 method=GET path=/boom status=500 dur_ms=1 ua=Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0
+2026-03-10T22:47:44Z rid=8242c09d3961d09c5a0824304e328f0c ip=177.222.63.185 method=GET path=/health status=200 dur_ms=2 ua=Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0

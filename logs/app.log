@@ -1,0 +1,10 @@
+2026-03-10T19:35:50Z| level=warn event=404 path=/favicon.ico
+2026-03-10T19:52:49Z| level=warn event=404 path=/ono-existe
+2026-03-10T19:53:05Z| level=warn event=404 path=/no-existe
+2026-03-10T19:53:16Z| level=error event=500 path=/boom err=<InternalServerError '500: Internal Server Error'>
+2026-03-10T21:52:23Z| level=warn event=404 path=/.aws/
+2026-03-10T21:52:23Z| level=warn event=404 path=/.ada/
+2026-03-10T21:52:23Z| level=warn event=404 path=/.ssh/
+2026-03-10T21:52:23Z| level=warn event=404 path=/.midway/
+2026-03-10T22:47:34Z| level=warn event=404 path=/no-existe
+2026-03-10T22:47:39Z| level=error event=500 path=/boom err=<InternalServerError '500: Internal Server Error'>
